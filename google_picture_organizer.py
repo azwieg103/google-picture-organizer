@@ -37,8 +37,10 @@ def credentials(interactive):
     if not creds or not creds.valid or not creds.has_scopes(SCOPES):
         if not interactive:
             raise RuntimeError("Run --auth first; scheduled runs do not initiate login.")
-        client_id = os.environ["GOOGLE_CLIENT_ID"]
-        client_secret = os.environ["GOOGLE_CLIENT_SECRET"]
+        client_id = os.getenv("CLIENT_ID") or os.getenv("GOOGLE_CLIENT_ID")
+        client_secret = os.getenv("CLIENT_SECRET") or os.getenv("GOOGLE_CLIENT_SECRET")
+        if not client_id or not client_secret:
+            raise RuntimeError("Set CLIENT_ID and CLIENT_SECRET in env/.env")
         flow = InstalledAppFlow.from_client_config({"installed": {
             "client_id": client_id, "client_secret": client_secret,
             "auth_uri": "https://accounts.google.com/o/oauth2/auth",
