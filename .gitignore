@@ -1,0 +1,34 @@
+# Real credentials / tokens
+env/.env
+env/*.json
+!env/.env.example
+*.token
+*.credentials
+
+# Browser cookies and persistent Google sessions
+.browser-session/
+browser-session/
+playwright/.auth/
+auth/
+
+# Local state and diagnostics
+data/
+logs/
+*.sqlite
+*.sqlite3
+*.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
