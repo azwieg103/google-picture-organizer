@@ -17,7 +17,7 @@ cp env/.env.example env/.env
 chmod 600 env/.env
 ```
 
-Enable the Photos Library API in Google Cloud and configure a Desktop OAuth client. Set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in env/.env. Run authentication from a machine with access to the local OAuth callback; open the printed URL in a browser. Keep the token private. OAuth testing-mode refresh tokens may expire.
+Enable the Photos Library API in Google Cloud and configure a Desktop OAuth client. Set CLIENT_ID and CLIENT_SECRET in env/.env. Run authentication from a machine with access to the local OAuth callback; open the printed URL in a browser. Keep the token private. OAuth testing-mode refresh tokens may expire.
 
 ```bash
 .venv/bin/google-picture-organizer --auth
