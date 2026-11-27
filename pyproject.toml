@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "google-picture-organizer"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["google-auth>=2.35", "google-auth-oauthlib>=1.2", "requests>=2.32", "python-dotenv>=1.0"]
+[project.scripts]
+google-picture-organizer = "google_picture_organizer:main"
+[tool.setuptools]
+py-modules = ["google_picture_organizer"]
