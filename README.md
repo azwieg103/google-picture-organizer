@@ -8,7 +8,7 @@ Companion to [google-picture-sync](https://github.com/azwieg103/google-picture-s
 
 Since March 31, 2025, Google restricts the Photos Library API to app-created content for listing and editing. Use the same Google Cloud OAuth application as your uploader where possible. Ordinary phone uploads and albums created outside that application may not be visible. An invisible album cannot be reused and a new album with the same title may be created. The Picker API does not provide unattended whole-library organization.
 
-A live scan on November 27, 2026 reported 9,784 accessible media items and zero unknown dates, including 517 items from 2026. This demonstrates useful access, not full-library coverage. Live album writes have not yet been validated.
+Production validation on November 27, 2026: the initial scan reported 9,784 accessible media items. Subsequent full runs reported 10,112 accessible items, zero unknown dates, and zero pending additions across 24 detected capture years, including 636 items from 2026. Authentication, scanning, album discovery and membership reconciliation have been validated. These results do not establish full-library coverage or independently prove that this tool created the albums.
 
 Official references:
 - [API changes](https://developers.google.com/photos/support/updates)
@@ -116,7 +116,20 @@ Add --dry-run to preview any organization or album-creation command.
 
 The organizer uses Google's mediaMetadata.creationTime timestamp year (UTC), not the upload date. Missing dates are reported and skipped. It reuses exact-title accessible albums, stops on ambiguous duplicate accessible titles, creates missing albums, adds media in batches of up to 50, and verifies additions. Explicit year ranges can create empty albums. All-years mode only creates albums for discovered years. Reruns reconcile actual album membership directly through the API rather than maintaining a separate database. Never run multiple instances concurrently.
 
-## 7. Annual batch via cron
+## 7. Weekly batch via cron (recommended)
+
+The deployed schedule runs every Sunday at 11 AM local time. Use an explicit working directory because the configuration and token paths are relative.
+
+```cron
+# Weekly Google Pictures Move to Album Sundays 11AM
+0 11 * * 7 cd /data/home/andrew/google-picture-organizer && .venv/bin/google-picture-organizer --all
+```
+
+Optional logging: append `>> organizer.log 2>&1` to the command. Protect logs from other users. Check the installed schedule with `crontab -l`.
+
+The --all command discovers every API-accessible capture year on each run. For example, when the first accessible 2027 photo or video appears, it will reuse an accessible album named 2027 or automatically create it if absent. No annual cron edits are required. It does not create an empty future-year album unless explicitly requested with --create-albums 2027. Existing membership is reconciled each run; new or late-arriving accessible media from older years is also included.
+
+### Alternative: annual batch
 
 Example: run on December 31 at 23:00 local time. Adjust the absolute path for your installation.
 
@@ -162,4 +175,4 @@ The escaped percent sign is required in crontab. The January option captures mor
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
-Mock tests and GitHub Actions are included. Live authentication and scanning have succeeded; verify live album creation and membership writes with a small year before scheduling unattended runs. The application never deletes photos, removes existing memberships, or uploads duplicate media.
+Mock tests and GitHub Actions are included. Live authentication, scanning and repeated full-run membership reconciliation have succeeded. The observed full runs required no writes; independently validate album creation and membership additions when new accessible media appears. The weekly cron entry has been installed by the operator, but a scheduled execution has not yet been observed. The application never deletes photos, removes existing memberships, or uploads duplicate media.
