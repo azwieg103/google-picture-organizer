@@ -30,7 +30,7 @@ def years(value):
     return range(first, last + 1)
 
 def credentials(interactive):
-    token = Path(os.getenv("GOOGLE_TOKEN_FILE", "env/google_token.json"))
+    token = Path(os.getenv("TOKEN_FILE") or os.getenv("GOOGLE_TOKEN_FILE") or "env/google_token.json")
     creds = Credentials.from_authorized_user_file(str(token), SCOPES) if token.exists() else None
     if creds and not creds.valid and creds.refresh_token:
         creds.refresh(Request())
