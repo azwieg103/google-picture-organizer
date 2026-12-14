@@ -32,3 +32,8 @@ venv/
 .idea/
 .vscode/
 .DS_Store
+
+# Google OAuth credential and token files
+credentials.json
+client_secret*.json
+token.json
